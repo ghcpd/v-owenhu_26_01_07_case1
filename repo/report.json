@@ -1,0 +1,115 @@
+{
+  "issues": [
+    "Duplicate labels exist for the same categories, causing inconsistent issue categorization.",
+    "Two priority label systems are used simultaneously, leading to confusion in issue prioritization.",
+    "Issue priorities are assigned inconsistently, as maintainers disagree on severity levels.",
+    "Milestones have issues reassigned between them without documented criteria.",
+    "Milestone scopes are modified without corresponding roadmap updates.",
+    "Pull request approval requirements differ based on unwritten rules for internal versus external contributors.",
+    "Security review processes are bypassed for emergency fixes, contradicting documented policies.",
+    "Breaking changes are introduced in minor versions, violating semantic versioning guidelines.",
+    "The roadmap and milestones are not clearly aligned, with roadmap described as non-binding vision.",
+    "Project board management lacks clear policies on card movement and review processes.",
+    "Internal contributors receive different treatment than external ones regarding process adherence.",
+    "Authority for governance changes like label standardization is undefined."
+  ],
+  "total_issues": 12,
+  "example_issues": [
+    {
+      "issue": "Duplicate labels exist for the same categories, causing inconsistent issue categorization.",
+      "example": {
+        "title": "Standardize duplicate labels to reduce confusion",
+        "description": "The repository currently has multiple labels serving the same purpose (e.g., 'bug' and 'defect', 'enhancement' and 'feature'). This leads to inconsistent categorization of issues. We should consolidate these into single, clear labels per category.",
+        "reference": "LABELS.md"
+      }
+    },
+    {
+      "issue": "Two priority label systems are used simultaneously, leading to confusion in issue prioritization.",
+      "example": {
+        "title": "Resolve conflicting priority label systems",
+        "description": "Issues are labeled with both 'priority: high' and 'P1' systems, creating ambiguity about actual priority. We need to migrate to a single priority system or clearly document how both are used.",
+        "reference": "LABELS.md"
+      }
+    },
+    {
+      "issue": "Issue priorities are assigned inconsistently, as maintainers disagree on severity levels.",
+      "example": {
+        "title": "Clarify criteria for assigning issue priorities",
+        "description": "In Issue #1, maintainers debate whether it should be 'high' or 'critical' priority, indicating lack of clear guidelines. We need documented criteria for priority assignment to ensure consistency.",
+        "reference": "ISSUES.md"
+      }
+    },
+    {
+      "issue": "Milestones have issues reassigned between them without documented criteria.",
+      "example": {
+        "title": "Document process for moving issues between milestones",
+        "description": "Issues like #3 are moved between milestones (from v1.6 to v1.5) without clear reasoning documented. Contributors need guidelines on when and how milestone assignments change.",
+        "reference": "MILESTONES.md"
+      }
+    },
+    {
+      "issue": "Milestone scopes are modified without corresponding roadmap updates.",
+      "example": {
+        "title": "Align milestone scope changes with roadmap updates",
+        "description": "Milestone v1.6 scope expanded from 'exploration' to 'implementation' without updating the roadmap document. Changes to milestone scope should be reflected in the roadmap for transparency.",
+        "reference": "ROADMAP.md"
+      }
+    },
+    {
+      "issue": "Pull request approval requirements differ based on unwritten rules for internal versus external contributors.",
+      "example": {
+        "title": "Document approval requirements for all contributors",
+        "description": "PR #41 was merged without required reviews for internal contributors, while external PRs require 2 approvals. We need clear, consistent approval policies for everyone.",
+        "reference": "PULL_REQUESTS.md"
+      }
+    },
+    {
+      "issue": "Security review processes are bypassed for emergency fixes, contradicting documented policies.",
+      "example": {
+        "title": "Clarify emergency exceptions to security review process",
+        "description": "Security Issue #102 was closed without review despite SECURITY.md requirements. We need documented criteria for when emergency bypasses are allowed.",
+        "reference": "CLOSED_ISSUES.md"
+      }
+    },
+    {
+      "issue": "Breaking changes are introduced in minor versions, violating semantic versioning guidelines.",
+      "example": {
+        "title": "Establish clear semantic versioning policy",
+        "description": "Version 1.4.0 included breaking changes in error response formats, which should have been a major version. We need consistent application of semver rules.",
+        "reference": "RELEASE_NOTES.md"
+      }
+    },
+    {
+      "issue": "The roadmap and milestones are not clearly aligned, with roadmap described as non-binding vision.",
+      "example": {
+        "title": "Define relationship between roadmap and milestones",
+        "description": "Roadmap describes 'data integrity' as v2.0 focus, but related issues are in v1.5 milestone. Contributors need clarity on how roadmap and milestones interact.",
+        "reference": "ROADMAP.md"
+      }
+    },
+    {
+      "issue": "Project board management lacks clear policies on card movement and review processes.",
+      "example": {
+        "title": "Document project board management policies",
+        "description": "It's unclear who can move cards between columns, and reviews are sometimes skipped without criteria. We need documented rules for board workflow.",
+        "reference": "PROJECT_BOARD.md"
+      }
+    },
+    {
+      "issue": "Internal contributors receive different treatment than external ones regarding process adherence.",
+      "example": {
+        "title": "Ensure consistent processes for all contributors",
+        "description": "Internal team members have 'flexibility' in following rules like PR approvals, while external contributors must adhere strictly. All contributors should follow the same documented processes.",
+        "reference": "ISSUE_PATTERNS.md"
+      }
+    },
+    {
+      "issue": "Authority for governance changes like label standardization is undefined.",
+      "example": {
+        "title": "Define decision-making authority for governance changes",
+        "description": "Discussion #11 on label standardization has no clear process for approval. We need documented authority and processes for governance changes.",
+        "reference": "DISCUSSIONS.md"
+      }
+    }
+  ]
+}
