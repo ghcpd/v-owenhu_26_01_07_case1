@@ -1,0 +1,55 @@
+{
+  "issues": [
+    "The project's label system contains duplicate and overlapping labels and two competing priority schemes, causing inconsistent labeling.",
+    "Pull request review rules are inconsistent: documented requirement of 2 approvals is contradicted by references to additional unwritten rules and emergency self-merges.",
+    "Security handling procedures (security reviews, private disclosure) are contradicted by self-merged security patches and references to missing security documentation.",
+    "Referenced governance artifacts (issue templates, GOVERNANCE.md) are missing from the repository, creating expectation gaps for contributors.",
+    "Roadmap, milestone scope, and issue assignment are inconsistently mapped and applied, with issues moved between releases without clear criteria.",
+    "Decision-making authority is ambiguously described: maintainers assert final authority but also rely on unspecified 'case-by-case' judgment without documented criteria.",
+    "Stated response SLAs and contributor treatment are unevenly enforced, with external contributors experiencing longer waits than internal team members.",
+    "Label and roadmap change processes lack clear ownership and approval rules and have no defined migration/transition plans."
+  ],
+  "count": 8,
+  "examples": [
+    {
+      "title": "Investigate and consolidate duplicate labels and priority schemes",
+      "description": "Several labels overlap (e.g., `bug` vs `defect`, `enhancement`/`feature`/`feature-request`, `documentation`/`docs`) and both `priority:` and `P` label schemes coexist, leading to inconsistent issue categorization.",
+      "references": [".github/LABELS.md", "CONTRIBUTING.md"]
+    },
+    {
+      "title": "Clarify PR review requirements and emergency exceptions",
+      "description": "CONTRIBUTING.md requires 2 maintainer approvals but PR comments and history reference a 3-approver rule for large PRs and several emergency self-merges without documented exceptions.",
+      "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md", ".github/ISSUE_PATTERNS.md"]
+    },
+    {
+      "title": "Confirm security review process and disclosure contacts",
+      "description": "A security patch was self-merged without security approvals despite the contributing doc requiring security review and a private disclosure contact (`security@example.com`); SECURITY.md appears to be absent.",
+      "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md"]
+    },
+    {
+      "title": "Add or reference missing governance artifacts mentioned in docs",
+      "description": "CONTRIBUTING.md directs contributors to use issue templates and references GOVERNANCE.md, but those artifacts are not present in the repo.",
+      "references": ["CONTRIBUTING.md"]
+    },
+    {
+      "title": "Clarify how roadmap items map to milestones and issue assignment",
+      "description": "Roadmap entries and milestone assignments conflict in comments (e.g., data integrity issues moved between v1.5 and v2.0) with no documented decision criteria.",
+      "references": [".github/ROADMAP.md", ".github/MILESTONES.md", ".github/ISSUES.md"]
+    },
+    {
+      "title": "Document decision-making authority and when 'case-by-case' applies",
+      "description": "Maintainers assert final authority but repeatedly cite 'case-by-case' judgment and quick decisions without documented thresholds or review paths.",
+      "references": ["CONTRIBUTING.md", ".github/DISCUSSIONS.md", ".github/ISSUE_PATTERNS.md"]
+    },
+    {
+      "title": "Investigate inconsistent SLA enforcement and contributor treatment",
+      "description": "Stated response timelines (issues: 1 week, PRs: 5 business days) are not consistently met and internal contributors have received faster, sometimes exception-based handling.",
+      "references": ["CONTRIBUTING.md", ".github/ISSUE_PATTERNS.md", ".github/PULL_REQUESTS.md"]
+    },
+    {
+      "title": "Define ownership and migration plans for label/roadmap changes",
+      "description": "Discussions and label history show proposals to change labels and priority systems, but there is no clear owner, approval path, or migration plan.",
+      "references": [".github/LABELS.md", ".github/ROADMAP.md", ".github/DISCUSSIONS.md"]
+    }
+  ]
+}
