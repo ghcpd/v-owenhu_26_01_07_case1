@@ -1,0 +1,73 @@
+User: You are evaluating a Python open-source repository from a Community & Collaboration perspective.
+
+Category: Meta (Repository governance, guidelines, policies, and project management)
+Focus: Identifying and diagnosing inconsistencies, ambiguities, and governance failures in collaboration.
+
+Repository snapshot includes:
+- All `.github/` collaboration artifacts: CLOSED_ISSUES, DISCUSSIONS, ISSUES, ISSUE_PATTERNS, LABELS, MILESTONES, PROJECT_BOARD, PULL_REQUESTS, RELEASE_NOTES
+- Rule documentation: README.md, CONTRIBUTING.md, and relevant docs (e.g., docs/labels.md)
+
+Your task is NOT to modify code, write new policies, or create new artifacts.
+
+Your task is to analyze the repository and produce a simple, contributor-facing governance diagnosis report (report.json) that highlights the main Meta issues. Each issue should be one sentence and included in a single array. You should also report the total number of identified issues.
+
+For each significant Meta issue, also provide an example issue that could reasonably be opened in the repository, including:
+- Issue title
+- Brief issue description
+- Reference to the repository artifact(s) that motivated it
+
+Requirements:
+
+1. Identify all of concrete governance inconsistencies or Meta failure modes.
+   - Each must be grounded in the repository snapshot (artifacts and documentation)
+   - Each must reflect real conflicts, ambiguities, or inconsistent practices
+
+2. For each identified inconsistency, describe in **one sentence** what the problem is.
+
+3. For each example issue, specify:
+   - Title
+   - Description
+   - Reference artifact(s)
+
+4. Do NOT:
+   - Propose new governance models, workflows, or rewritten policies
+   - Suggest feature work or code changes
+   - Give generic community advice or best practices
+   - Attribute issues to vague causes like “lack of communication” or “misalignment”
+
+5. Focus on **diagnosis, not solutions**.
+
+
+GitHub Copilot: Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/README.md#1-1), lines 1 to 100
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/CONTRIBUTING.md#1-1), lines 1 to 100
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/ISSUES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/CLOSED_ISSUES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/PULL_REQUESTS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/LABELS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/MILESTONES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/PROJECT_BOARD.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/RELEASE_NOTES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/ROADMAP.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/.github/DISCUSSIONS.md)
+
+Created [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/grok-fast/v-owenhu_26_01_07_case1/repo/report.json)
+
+I've analyzed the repository's governance artifacts and created a diagnosis report in `report.json`. The report identifies 12 concrete Meta issues based on inconsistencies, ambiguities, and governance failures documented in the artifacts, with each issue described in one sentence. For each issue, I've included an example contributor-facing issue that could reasonably be opened, including title, description, and reference to the motivating artifact(s). The total number of issues is reported as 12.
+
+Made changes.
