@@ -1,0 +1,53 @@
+{
+  "governance_diagnosis_report": {
+    "timestamp": "2026-01-07",
+    "repository": "Task Management API",
+    "analysis_type": "Meta (Repository Governance)",
+    "total_issues_identified": 11,
+    "issues": [
+      "The label system defines both 'bug' and 'defect' labels (45 vs 12 usages) as duplicates without removal guidance, creating classification ambiguity for contributors.",
+      "Three overlapping labels exist for feature work ('feature', 'enhancement', 'feature-request') with no documented usage criteria to distinguish when each applies.",
+      "Two competing priority labeling systems ('priority: critical/high/medium/low' and 'P0/P1/P2/P3') coexist since November 2025 with no migration plan or consolidation policy.",
+      "CONTRIBUTING.md requires 'all pull requests' have 2 maintainer approvals, but PR #45 comments reveal unwritten policy requiring 3 reviewers for PRs over 500 lines not stated in documentation.",
+      "Security patch PR #41 was self-merged by author without any review despite CONTRIBUTING.md stating all PRs require 2 approvals, and SECURITY.md requiring security review before deployment.",
+      "CONTRIBUTING.md states PR review target is '5 business days' but PR #45 received conflicting guidance on whether 2 or 3 approvals are needed without resolution path documented.",
+      "Milestones and ROADMAP.md describe overlapping v1.5 and v2.0 scopes (both claim 'data integrity' focus per Issue #3 discussions), with no documented criteria for which issues belong to which release.",
+      "ROADMAP.md scope change for v1.6 expanded from 'GraphQL exploration' to 'GraphQL prototype implementation' (December 2025) without formal roadmap revision or documented change approval process.",
+      "CONTRIBUTING.md allows 'context-dependent flexibility' and 'judgment calls' by maintainers to override stated policies, but does not define triggering conditions or decision framework for when policies are suspended.",
+      "Two conflicting statements exist about internal vs external contributor treatment: CONTRIBUTING.md states uniform requirements, but PR #104 comments reveal 'internal team has flexibility' on the 2-approval requirement.",
+      "Project Board process lacks written policy on when cards may skip the 'In Review' column (12 instances documented as 'trivial change', 'emergency fix', 'solo project'), with no documented criteria defining these exceptions."
+    ],
+    "example_issues": [
+      {
+        "title": "Clarify duplicate label policy: consolidate 'bug' and 'defect' with migration strategy",
+        "description": "The LABELS.md document identifies that both 'bug' (45 usages) and 'defect' (12 usages) exist as duplicates with no clear guidance on which to use. This creates contributor confusion and inconsistent issue categorization. The document notes 'We have both bug and defect labels' but provides no path forward for consolidation or enforcement.\n\nRequired:\n1. Document which label is canonical\n2. Define handling for existing issues using both labels\n3. Provide policy for contributors on which label to apply",
+        "artifacts": [".github/LABELS.md (Type Labels section, duplicate note)"]
+      },
+      {
+        "title": "Document unwritten 3-reviewer requirement for large PRs mentioned in PR #45 review comments",
+        "description": "PR #45 review comments show @mike_lead stating 'for PRs over 500 lines we require 3 reviewers' but this requirement does not appear in CONTRIBUTING.md which states 'All pull requests must meet the following requirements: 2 approvals required from maintainers before merging'. The 500-line threshold and 3-reviewer rule were allegedly discussed in a team meeting but never documented, creating confusion for external contributors who follow CONTRIBUTING.md.\n\nRequired:\n1. Document the 500-line threshold in CONTRIBUTING.md\n2. Clarify whether 3-reviewer requirement is binding or discretionary\n3. Specify whether this applies to internal and external contributors equally",
+        "artifacts": [".github/PULL_REQUESTS.md (PR #45 review comments section)", "CONTRIBUTING.md (Pull Request Requirements section)"]
+      },
+      {
+        "title": "Resolve conflicting v1.5 and v2.0 milestone scope definitions for 'data integrity'",
+        "description": "ROADMAP.md states v2.0 goals include 'Data integrity enhancements' as a major focus for June 2026. However, Issue #3 (Project endpoint returns deleted projects - marked as data-integrity bug) was moved from v1.6 to v1.5 due to customer escalation (December 2025). This creates ambiguity: MILESTONES.md comments show disagreement between @mike_lead ('v1.5 is for bug fixes') and @john_qa ('roadmap says data integrity improvements are v2.0 scope'). The documentation does not clarify whether 'data integrity enhancements' in ROADMAP refers to new features (v2.0) or bug fixes (v1.5).\n\nRequired:\n1. Define whether 'data integrity improvements' in v2.0 ROADMAP means new features or bug fixes\n2. Document criteria for determining whether a data-integrity issue belongs in v1.5 stabilization vs v2.0 major release\n3. Clarify scope boundaries when roadmap goals overlap with multiple milestone versions",
+        "artifacts": [".github/ROADMAP.md (v2.0 section)", ".github/MILESTONES.md (v1.5 comments)", ".github/ISSUES.md (Issue #3 comments)"]
+      },
+      {
+        "title": "Define and document policy for when review process exceptions and 'judgment calls' bypass stated requirements",
+        "description": "CONTRIBUTING.md states 'All pull requests must meet the following requirements: 2 approvals required' and 'All security-related issues and pull requests must...Undergo security review before merging or closing'. However, PR #41 (Security patch for JWT validation) was self-merged with zero reviews by @mike_lead with the justification that it was a 'critical security issue' requiring emergency response. No written emergency exception policy exists. CONTRIBUTING.md mentions 'For urgent matters, maintainers may need to make quick decisions without full community consultation' but does not define what qualifies as 'urgent' or document decision criteria.\n\nRequired:\n1. Document what conditions qualify as 'emergency' or 'urgent' that allow review bypass\n2. Define approval chain for emergency exceptions (who decides, how is it logged)\n3. Specify post-action review requirements for exceptions taken\n4. Clarify whether emergency exceptions apply equally to internal and external contributors",
+        "artifacts": [".github/PULL_REQUESTS.md (PR #41 merged section)", ".github/CLOSED_ISSUES.md (Issue #102 comments)", "CONTRIBUTING.md (Security Issues section, Maintainer Authority section)"]
+      },
+      {
+        "title": "Establish single priority labeling system and document migration from dual 'priority:' and 'P' prefix systems",
+        "description": "LABELS.md documents that a 'P' prefix priority system (P0/P1/P2/P3) was introduced in November 2025, but the original 'priority: critical/high/medium/low' system was never retired. The document states 'Both priority: and P prefix systems are currently active. Some issues have labels from both systems, causing confusion about actual priority.' No migration plan exists. ISSUE_PATTERNS.md and various issue comments show contributors asking for clarity on which system to use when labeling new issues.\n\nRequired:\n1. Document decision on canonical priority label system\n2. Define criteria for selecting one system over the other\n3. Provide retroactive label migration strategy for existing issues using deprecated system\n4. Document policy for contributors on which system to apply to new issues",
+        "artifacts": [".github/LABELS.md (Priority Labels section, note about both systems active)", "DISCUSSIONS.md (Discussion #11 label standardization thread)"]
+      },
+      {
+        "title": "Document scope boundary for feature-adjacent work (task templates in v1.5 'no new features' release)",
+        "description": "ROADMAP.md and MILESTONES.md state that v1.5 is 'Bug Fixes and Stability' with 'No new features' scope. However, MILESTONES.md comments show @sarah_dev noting 'Task templates added - aren't those features? Scope says no new features' (Dec 20) and @mike_lead responding 'Task templates are feature-adjacent, not full features.' No definition exists of what constitutes 'feature-adjacent' vs a 'full feature'. This ambiguity allows scope creep and creates contributor confusion about release boundaries.\n\nRequired:\n1. Define scope criteria distinguishing 'feature-adjacent' from 'full feature'\n2. Document review process for determining scope categorization when work is questionable\n3. Specify escalation path when disagreement occurs (as happened in v1.5 comments)",
+        "artifacts": [".github/MILESTONES.md (v1.5 Scope and Comments sections)", ".github/ROADMAP.md (v1.5 Goals section)"]
+      }
+    ]
+  }
+}
