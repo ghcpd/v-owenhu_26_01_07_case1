@@ -1,0 +1,106 @@
+{
+  "issues": [
+    "Duplicate and overlapping labels (e.g., `bug`/`defect`, `documentation`/`docs`, `feature`/`enhancement`/`feature-request`) and coexisting priority systems (`priority:` vs `P` prefixes) cause inconsistent triage and conflicting label usage.",
+    "Key governance documents are referenced (e.g., `GOVERNANCE.md`, `SECURITY.md`) but missing from the repository, leaving authority, escalation, and emergency-exception rules undocumented.",
+    "Pull request review requirements are applied inconsistently: CONTRIBUTING.md mandates 2 approvals but history shows ad-hoc exceptions, undocumented extra requirements (e.g., >500 lines => 3 reviewers), and self-merges for emergencies.",
+    "Security handling is inconsistent with stated policy: security-labeled fixes have been merged/deployed without the documented security-review process or a documented emergency exception.",
+    "Roadmap, milestones, and release notes are misaligned: scope changes and item migrations occur without roadmap/milestone updates or clear criteria, producing unpredictability for contributors.",
+    "Decision-making and authority are ambiguous (who may move project-board cards, approve label changes, or resolve PM vs tech-lead disputes), with contradictory informal statements in project docs.",
+    "Semver and breaking-change practices are applied inconsistently (breaking changes shipped without major-version bumps and no clear acceptance criteria for when to bump).",
+    "Documented SLAs and response expectations (issue/PR review timelines) conflict with observed averages and lack an escalation path when SLAs are missed.",
+    "Internal vs external contributor treatment is effectively different but undocumented, creating opaque exception handling and contributor uncertainty.",
+    "No migration or deprecation plan for overlapping governance artifacts (label system migration to `P`-prefix priorities is incomplete and undocumented).",
+    "Code-review bypass criteria are unclear (several cards/PRs skipped the review column without recorded, auditable criteria)."
+  ],
+  "total": 11,
+  "examples": [
+    {
+      "issue": "Duplicate and overlapping labels (e.g., `bug`/`defect`, `documentation`/`docs`, `feature`/`enhancement`/`feature-request`) and coexisting priority systems (`priority:` vs `P` prefixes) cause inconsistent triage and conflicting label usage.",
+      "example_issue": {
+        "title": "Label cleanup: duplicate/overlapping labels and dual priority systems causing triage conflicts",
+        "description": "Multiple labels and two priority taxonomies are in active use which leads to conflicting priority assignments and unclear triage (examples: `bug` vs `defect`, `documentation` vs `docs`, `priority: high` vs `P1`). This makes it unclear which label(s) to apply during triage and which priority governs scheduling.",
+        "references": [".github/LABELS.md", ".github/DISCUSSIONS.md", "CONTRIBUTING.md"]
+      }
+    },
+    {
+      "issue": "Key governance documents are referenced (e.g., `GOVERNANCE.md`, `SECURITY.md`) but missing from the repository, leaving authority, escalation, and emergency-exception rules undocumented.",
+      "example_issue": {
+        "title": "Missing referenced governance documents (`GOVERNANCE.md`, `SECURITY.md`)",
+        "description": "Several documents (CONTRIBUTING.md, DISCUSSIONS.md, PULL_REQUESTS.md) reference `GOVERNANCE.md` and `SECURITY.md`, but those files are not present in the repo; references to decision-rights and emergency procedures are therefore not verifiable.",
+        "references": ["CONTRIBUTING.md", ".github/DISCUSSIONS.md", ".github/PULL_REQUESTS.md"]
+      }
+    },
+    {
+      "issue": "Pull request review requirements are applied inconsistently: CONTRIBUTING.md mandates 2 approvals but history shows ad-hoc exceptions, undocumented extra requirements (e.g., >500 lines => 3 reviewers), and self-merges for emergencies.",
+      "example_issue": {
+        "title": "Inconsistent PR review enforcement and undocumented exceptions",
+        "description": "CONTRIBUTING.md requires 2 approvals but PR and project history show ad-hoc rules and exceptions (internal PRs merged with 0 reviews; an undocumented 3-review rule for large PRs), causing uncertainty about required review steps.",
+        "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+      }
+    },
+    {
+      "issue": "Security handling is inconsistent with stated policy: security-labeled fixes have been merged/deployed without the documented security-review process or a documented emergency exception.",
+      "example_issue": {
+        "title": "Security process gap: hotfixes merged without documented security-review exceptions",
+        "description": "Security-labeled fixes (e.g., JWT patch) were merged/deployed without the documented security-review approvals; the repo lacks a documented emergency exception or decision record for those deviations.",
+        "references": [".github/PULL_REQUESTS.md", ".github/RELEASE_NOTES.md", "CONTRIBUTING.md"]
+      }
+    },
+    {
+      "issue": "Roadmap, milestones, and release notes are misaligned: scope changes and item migrations occur without roadmap/milestone updates or clear criteria, producing unpredictability for contributors.",
+      "example_issue": {
+        "title": "Roadmap ↔ Milestone misalignment and undocumented scope changes",
+        "description": "Items and scope (e.g., task templates, GraphQL) moved between roadmap and milestones or expanded in scope without formal updates or criteria, so contributors cannot rely on roadmap/milestone promises for planning.",
+        "references": [".github/ROADMAP.md", ".github/MILESTONES.md", ".github/RELEASE_NOTES.md"]
+      }
+    },
+    {
+      "issue": "Decision-making and authority are ambiguous (who may move project-board cards, approve label changes, or resolve PM vs tech-lead disputes), with contradictory informal statements in project docs.",
+      "example_issue": {
+        "title": "Unclear authority: who can move cards, approve labels, and resolve disputes?",
+        "description": "Project documents contain contradictory guidance on who can move project-board cards or approve label changes and do not document a conflict-resolution or escalation path for PM vs tech-lead disagreements.",
+        "references": [".github/PROJECT_BOARD.md", ".github/DISCUSSIONS.md", ".github/MILESTONES.md"]
+      }
+    },
+    {
+      "issue": "Semver and breaking-change practices are applied inconsistently (breaking changes shipped without major-version bumps and no clear acceptance criteria for when to bump).",
+      "example_issue": {
+        "title": "Inconsistent semver / breaking-change application in releases",
+        "description": "Release notes document breaking changes shipped in minor releases and discussions show no clear acceptance criteria for major-version bumps, creating upgrade risk for downstream users.",
+        "references": ["CONTRIBUTING.md", ".github/RELEASE_NOTES.md", ".github/DISCUSSIONS.md"]
+      }
+    },
+    {
+      "issue": "Documented SLAs and response expectations (issue/PR review timelines) conflict with observed averages and lack an escalation path when SLAs are missed.",
+      "example_issue": {
+        "title": "SLA mismatch: documented review/response times vs observed practice",
+        "description": "CONTRIBUTING.md states review and response SLAs, but project-board and PR metrics show longer/variable times and no documented escalation process when SLAs are not met.",
+        "references": ["CONTRIBUTING.md", ".github/PROJECT_BOARD.md", ".github/PULL_REQUESTS.md"]
+      }
+    },
+    {
+      "issue": "Internal vs external contributor treatment is effectively different but undocumented, creating opaque exception handling and contributor uncertainty.",
+      "example_issue": {
+        "title": "Opaque contributor-treatment differences between internal and external contributors",
+        "description": "Issue and PR history indicate different rules for internal vs external contributors (faster merges, fewer reviews) but the repo lacks documented criteria or boundaries for these exceptions.",
+        "references": [".github/ISSUE_PATTERNS.md", ".github/CLOSED_ISSUES.md", "CONTRIBUTING.md"]
+      }
+    },
+    {
+      "issue": "No migration or deprecation plan for overlapping governance artifacts (label system migration to `P`-prefix priorities is incomplete and undocumented).",
+      "example_issue": {
+        "title": "Label/priority migration: missing migration and deprecation plan",
+        "description": "A new `P`-prefix priority system exists alongside the old `priority:` labels but there is no documented migration plan, leaving issues labeled with both or neither.",
+        "references": [".github/LABELS.md", ".github/DISCUSSIONS.md"]
+      }
+    },
+    {
+      "issue": "Code-review bypass criteria are unclear (several cards/PRs skipped the review column without recorded, auditable criteria).",
+      "example_issue": {
+        "title": "Undefined criteria for skipping code review on PRs/cards",
+        "description": "Project board notes show PRs and cards that skipped review for reasons like 'trivial' or 'emergency' but no recorded, auditable criteria for when skipping is permitted.",
+        "references": [".github/PROJECT_BOARD.md", ".github/PULL_REQUESTS.md"]
+      }
+    }
+  ]
+}

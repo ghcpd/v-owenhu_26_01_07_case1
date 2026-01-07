@@ -1,0 +1,38 @@
+You are evaluating a Python open-source repository from a Community & Collaboration perspective.
+
+Category: Meta (Repository governance, guidelines, policies, and project management)
+Focus: Identifying and diagnosing inconsistencies, ambiguities, and governance failures in collaboration.
+
+Repository snapshot includes:
+- All `.github/` collaboration artifacts: CLOSED_ISSUES, DISCUSSIONS, ISSUES, ISSUE_PATTERNS, LABELS, MILESTONES, PROJECT_BOARD, PULL_REQUESTS, RELEASE_NOTES
+- Rule documentation: README.md, CONTRIBUTING.md, and relevant docs (e.g., docs/labels.md)
+
+Your task is NOT to modify code, write new policies, or create new artifacts.
+
+Your task is to analyze the repository and produce a simple, contributor-facing governance diagnosis report (report.json) that highlights the main Meta issues. Each issue should be one sentence and included in a single array. You should also report the total number of identified issues.
+
+For each significant Meta issue, also provide an example issue that could reasonably be opened in the repository, including:
+- Issue title
+- Brief issue description
+- Reference to the repository artifact(s) that motivated it
+
+Requirements:
+
+1. Identify all of concrete governance inconsistencies or Meta failure modes.
+   - Each must be grounded in the repository snapshot (artifacts and documentation)
+   - Each must reflect real conflicts, ambiguities, or inconsistent practices
+
+2. For each identified inconsistency, describe in **one sentence** what the problem is.
+
+3. For each example issue, specify:
+   - Title
+   - Description
+   - Reference artifact(s)
+
+4. Do NOT:
+   - Propose new governance models, workflows, or rewritten policies
+   - Suggest feature work or code changes
+   - Give generic community advice or best practices
+   - Attribute issues to vague causes like “lack of communication” or “misalignment”
+
+5. Focus on **diagnosis, not solutions**.
