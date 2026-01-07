@@ -1,0 +1,67 @@
+{
+  "issues": [
+    "Duplicate and overlapping labels (e.g., bug/defect, enhancement/feature/feature-request, docs/documentation) and two competing priority systems (priority: vs P0/P1...) cause inconsistent categorization.",
+    "Reviewer and merge requirements in CONTRIBUTING.md (2 approvals) conflict with unwritten rules and practice (ad-hoc extra-review rules, internal exceptions, and self-merges).",
+    "Security and emergency handling are inconsistent and partly undocumented: security review procedures are referenced but SECURITY.md is not present, and security hotfixes have been self-merged.",
+    "Roadmap, milestones, and scope are out of sync: features have been added during 'bug-fix' milestones and issues are moved between milestones without documented authority.",
+    "Release/versioning and semver application are ambiguous: a documented semver approach exists but breaking changes were shipped without major bumps and maintainers characterize semver as non-strict.",
+    "Decision-making and governance authority are unclear: CONTRIBUTING.md references a GOVERNANCE.md (absent) while discussions and docs show conflicting claims about who approves labels, milestones, and process changes.",
+    "Documented SLAs for issue/PR response and review (1 week / 5 business days) are not reflected in practice (observed average review times and missing SLA enforcement).",
+    "Project board rules are underspecified: no clear policy on who may move cards or when review can be skipped, and cards have been advanced inconsistently.",
+    "Repository documentation contains contributor-facing inaccuracies (e.g., README clone/paths and project-layout references that don't match the actual repository layout).",
+    "Issue triage shows inconsistent priority assignment and dispute resolution (examples show the same issue labeled differently and disagreements about which milestone it belongs to)."
+  ],
+  "count": 10,
+  "examples": [
+    {
+      "title": "Consolidate overlapping labels and priority systems",
+      "description": "Multiple labels serve the same purpose and two priority schemas are active, causing ambiguous triage (examples: 'bug' vs 'defect', 'docs' vs 'documentation', and 'priority:' labels alongside 'P0/P1').",
+      "references": [".github/LABELS.md", ".github/DISCUSSIONS.md"]
+    },
+    {
+      "title": "Clarify PR approval rules and documented exceptions",
+      "description": "CONTRIBUTING.md requires 2 approvals but PR guidance and history show extra informal rules (3 reviewers for large PRs), internal fast-tracks, and at least one self-merged hotfix.",
+      "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "title": "Document and align security/emergency procedures",
+      "description": "Security review steps are referenced in docs and release notes, but no SECURITY.md file exists and security fixes were deployed without the referenced review process.",
+      "references": ["CONTRIBUTING.md", ".github/RELEASE_NOTES.md", ".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "title": "Reconcile roadmap vs milestone scope changes",
+      "description": "Roadmap items and milestone scopes diverge (features added during a 'bug-fix' milestone and issues moved between releases with conflicting rationale), making planning unpredictable.",
+      "references": [".github/ROADMAP.md", ".github/MILESTONES.md", ".github/ISSUES.md"]
+    },
+    {
+      "title": "Clarify semantic-versioning practice for breaking changes",
+      "description": "Release notes document breaking changes but history shows breaking-change behavior shipped without major version bumps and maintainers describing semver as flexible.",
+      "references": [".github/RELEASE_NOTES.md", "CONTRIBUTING.md"]
+    },
+    {
+      "title": "Publish governance and authority map",
+      "description": "CONTRIBUTING.md refers to GOVERNANCE.md and several docs reference maintainer authority, yet GOVERNANCE.md is not present and discussions record conflicting claims about who decides process changes.",
+      "references": ["CONTRIBUTING.md", ".github/DISCUSSIONS.md", ".github/LABELS.md"]
+    },
+    {
+      "title": "Assess SLA and review enforcement",
+      "description": "Stated review and response SLAs (issues: 1 week; PRs: 5 business days) are not matched by observed review times and contributors report average review backlog and unclear escalation steps.",
+      "references": ["CONTRIBUTING.md", ".github/PROJECT_BOARD.md"]
+    },
+    {
+      "title": "Define project-board card movement and review-skip criteria",
+      "description": "Project board notes show cards moved without review and no documented rules about who may move cards or when review may be skipped, leading to inconsistent workflow transitions.",
+      "references": [".github/PROJECT_BOARD.md"]
+    },
+    {
+      "title": "Fix contributor-facing documentation mismatches",
+      "description": "The README contains inaccurate clone/paths (e.g., 'cd meta') and the project-structure snippet doesn't match the repository root, which can confuse new contributors.",
+      "references": ["README.md"]
+    },
+    {
+      "title": "Investigate inconsistent triage and priority disputes",
+      "description": "Issue examples show conflicting priority labels and disagreement about milestone assignment (e.g., Issue #1 labeled 'High' while commenters call it 'Critical' and debate which release should contain the fix).",
+      "references": [".github/ISSUES.md", ".github/LABELS.md", ".github/MILESTONES.md"]
+    }
+  ]
+}
