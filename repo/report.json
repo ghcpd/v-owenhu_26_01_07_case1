@@ -1,0 +1,77 @@
+{
+  "issues": [
+    "The repository references governance artifacts like GOVERNANCE.md and SECURITY.md but those files are missing, causing uncertainty about formal decision processes.",
+    "Pull request review rules are inconsistent and sometimes undocumented—CONTRIBUTING.md requires two approvals, but ad-hoc rules (e.g., 3 reviewers for large PRs, internal fast-tracks) and self-merges are applied without clear exceptions.",
+    "Security handling practices conflict with stated policies: security issues are described as requiring review, but security patches were self-merged and closed without following the documented workflow.",
+    "Label taxonomy is fragmented and duplicated (bug/defect, documentation/docs, enhancement/feature/feature-request), and two parallel priority systems (priority: vs P0–P3) coexist without migration guidance.",
+    "Roadmap, milestones, and issue assignment lack clear linkage and authority, resulting in scope creep and issues being moved between milestones without documented criteria.",
+    "Project board processes (who can move cards, criteria for skipping reviews, and priority ordering) are under-specified and are being applied inconsistently.",
+    "Response and review SLAs are inconsistent across documents—CONTRIBUTING.md promises review within 5 business days but observed review metrics and discussions indicate longer or undefined turnaround.",
+    "Documentation contains stale or inaccurate instructions (e.g., README references a `meta/` directory and has incorrect clone/usage steps), harming onboarding clarity.",
+    "Internal vs external contributor treatment is acknowledged as uneven (per ISSUE_PATTERNS.md) but lacks formal criteria, producing perceptions of insider exemptions in reviews and merges.",
+    "Multiple documents reference decision-making authority (label changes, roadmap edits), but there is no consistent statement of who has final approval or how conflicts are resolved."
+  ],
+  "count": 10,
+  "examples": [
+    {
+      "issue": "Missing governance artifacts",
+      "title": "Missing referenced governance files (GOVERNANCE.md, SECURITY.md)",
+      "description": "CONTRIBUTING.md and other docs reference `GOVERNANCE.md` and security procedures in `SECURITY.md`, but those files are not present in the repo; please clarify where these documents live or add a pointer to the canonical policies.",
+      "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "issue": "Inconsistent PR review rules",
+      "title": "Clarify pull request approval requirements and documented exceptions",
+      "description": "CONTRIBUTING.md states '2 approvals required', but .github/PULL_REQUESTS.md and PR comments indicate additional unwritten rules (3 reviewers for large PRs, internal fast-tracks, and occasional self-merges); this inconsistency makes it unclear how many approvals are needed in practice.",
+      "references": ["CONTRIBUTING.md", ".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "issue": "Security process mismatch",
+      "title": "Security fixes merged without documented security review",
+      "description": "Patches for security issues (e.g., PR #41 / Issue #102) were merged immediately with zero external review despite references to a formal security review process, creating a mismatch between practice and documented process.",
+      "references": [".github/PULL_REQUESTS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "issue": "Label duplication and priority conflict",
+      "title": "Consolidate or document label usage (duplicate labels and dual priority systems)",
+      "description": "Label files show duplicate and overlapping labels (e.g., `bug` vs `defect`, `docs` vs `documentation`) and two coexisting priority systems (`priority: *` and `P0/P1/P2/P3`) with no migration guidance or authority defined.",
+      "references": [".github/LABELS.md", ".github/DISCUSSIONS.md"]
+    },
+    {
+      "issue": "Milestones vs roadmap misalignment",
+      "title": "Clarify relationship between roadmap and milestone assignment",
+      "description": "Roadmap and milestones describe different scopes and show issues being moved across releases without clear criteria or authority, leading to scope creep and planning confusion.",
+      "references": [".github/ROADMAP.md", ".github/MILESTONES.md", "ISSUES.md"]
+    },
+    {
+      "issue": "Project board process ambiguity",
+      "title": "Define who can move project cards and review-skip criteria",
+      "description": "Project board notes conflicting guidance about who may move cards and documents instances of skipping 'In Review' without documented criteria, making workflow expectations unclear.",
+      "references": [".github/PROJECT_BOARD.md"]
+    },
+    {
+      "issue": "Conflicting SLA expectations",
+      "title": "Align stated SLAs with observed review times",
+      "description": "CONTRIBUTING.md promises PR reviews within 5 business days and issue responses within a week, but project metrics and discussions show average review times longer than these commitments without a clear updated SLA.",
+      "references": ["CONTRIBUTING.md", ".github/PROJECT_BOARD.md"]
+    },
+    {
+      "issue": "Stale or inaccurate documentation",
+      "title": "Fix misleading README instructions and structure references",
+      "description": "README contains commands and folder references (e.g., `cd meta`) that don't match the repository layout, which can confuse new contributors during onboarding.",
+      "references": ["README.md"]
+    },
+    {
+      "issue": "Undocumented contributor treatment",
+      "title": "Clarify differences in process for internal vs external contributors",
+      "description": "ISSUE_PATTERNS.md documents perceptions of different treatment for internal contributors but there is no formal criteria explaining when exceptions apply, leading to inconsistent application of rules.",
+      "references": [".github/ISSUE_PATTERNS.md", ".github/CLOSED_ISSUES.md"]
+    },
+    {
+      "issue": "Undefined decision authority",
+      "title": "Document who has final approval for governance changes",
+      "description": "Multiple docs debate who approves label changes or roadmap updates, but there is no single statement of authority or conflict-resolution process referenced in the repository.",
+      "references": [".github/LABELS.md", ".github/ROADMAP.md", ".github/DISCUSSIONS.md"]
+    }
+  ]
+}

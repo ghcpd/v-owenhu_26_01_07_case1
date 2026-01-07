@@ -1,0 +1,121 @@
+User: You are evaluating a Python open-source repository from a Community & Collaboration perspective.
+
+Category: Meta (Repository governance, guidelines, policies, and project management)
+Focus: Identifying and diagnosing inconsistencies, ambiguities, and governance failures in collaboration.
+
+Repository snapshot includes:
+- All `.github/` collaboration artifacts: CLOSED_ISSUES, DISCUSSIONS, ISSUES, ISSUE_PATTERNS, LABELS, MILESTONES, PROJECT_BOARD, PULL_REQUESTS, RELEASE_NOTES
+- Rule documentation: README.md, CONTRIBUTING.md, and relevant docs (e.g., docs/labels.md)
+
+Your task is NOT to modify code, write new policies, or create new artifacts.
+
+Your task is to analyze the repository and produce a simple, contributor-facing governance diagnosis report (report.json) that highlights the main Meta issues. Each issue should be one sentence and included in a single array. You should also report the total number of identified issues.
+
+For each significant Meta issue, also provide an example issue that could reasonably be opened in the repository, including:
+- Issue title
+- Brief issue description
+- Reference to the repository artifact(s) that motivated it
+
+Requirements:
+
+1. Identify all of concrete governance inconsistencies or Meta failure modes.
+   - Each must be grounded in the repository snapshot (artifacts and documentation)
+   - Each must reflect real conflicts, ambiguities, or inconsistent practices
+
+2. For each identified inconsistency, describe in **one sentence** what the problem is.
+
+3. For each example issue, specify:
+   - Title
+   - Description
+   - Reference artifact(s)
+
+4. Do NOT:
+   - Propose new governance models, workflows, or rewritten policies
+   - Suggest feature work or code changes
+   - Give generic community advice or best practices
+   - Attribute issues to vague causes like “lack of communication” or “misalignment”
+
+5. Focus on **diagnosis, not solutions**.
+
+
+GitHub Copilot: Proceeding to scan repository governance artifacts to find inconsistencies; I'll read key files under `.github/`, `README.md`, and `CONTRIBUTING.md`.
+
+Searched for files matching `**/.github/**`, 10 matches
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/README.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/CONTRIBUTING.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/ISSUES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/LABELS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/PULL_REQUESTS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/DISCUSSIONS.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/MILESTONES.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/PROJECT_BOARD.md)
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/CLOSED_ISSUES.md)
+
+Searched for files matching `**/SECURITY.md`, no matches
+
+Read [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/.github/ROADMAP.md)
+
+Perfect! I found multiple governance inconsistencies across `.github/*`, CONTRIBUTING.md, and README.md; my next step is to write `report.json` into the repository with one-line diagnoses and example issue templates.
+
+Created [](file:///d%3A/Bug%20Bash/Community/case_26_01_07/oswe-mini-prime-new/v-owenhu_26_01_07_case1/repo/report.json)
+
+Perfect! `report.json` has been created with 10 one-line diagnoses and example issue templates; my next step is to open any of those example issues if you'd like or refine the report.## ✅ Governance diagnosis — summary
+
+**Location:** `report.json` (root of repo)  
+**Total issues identified:** **10**
+
+---
+
+## 🔍 One-sentence issues (as saved in `report.json`)
+1. The repository references governance artifacts like `GOVERNANCE.md` and `SECURITY.md` but those files are missing, causing uncertainty about formal decision processes.  
+2. Pull request review rules are inconsistent and sometimes undocumented—CONTRIBUTING.md requires two approvals, but ad-hoc rules (e.g., 3 reviewers for large PRs, internal fast-tracks) and self-merges are applied without clear exceptions.  
+3. Security handling practices conflict with stated policies: security issues are described as requiring review, but security patches were self-merged and closed without following the documented workflow.  
+4. Label taxonomy is fragmented and duplicated (`bug`/`defect`, `docs`/`documentation`, `enhancement`/`feature`/`feature-request`), and two parallel priority systems (`priority:` vs `P0`–`P3`) coexist without migration guidance.  
+5. Roadmap, milestones, and issue assignment lack clear linkage and authority, resulting in scope creep and issues being moved between milestones without documented criteria.  
+6. Project board processes (who can move cards, criteria for skipping reviews, and priority ordering) are under-specified and are being applied inconsistently.  
+7. Response and review SLAs are inconsistent across documents—CONTRIBUTING.md promises review within 5 business days but observed review metrics and discussions indicate longer or undefined turnaround.  
+8. Documentation contains stale or inaccurate instructions (e.g., README references a `meta/` directory and has incorrect clone/usage steps), harming onboarding clarity.  
+9. Internal vs external contributor treatment is acknowledged as uneven (per ISSUE_PATTERNS.md) but lacks formal criteria, producing perceptions of insider exemptions in reviews and merges.  
+10. Multiple documents reference decision-making authority (label changes, roadmap edits), but there is no consistent statement of who has final approval or how conflicts are resolved.
+
+---
+
+## 🧾 Example issues (one per diagnosis — included in `report.json`)
+
+Each example contains:
+- **Title** — a concise issue title
+- **Description** — short reason to open the issue
+- **References** — repository artifact(s) motivating it
+
+Examples include (excerpted from `report.json`):
+- Missing referenced governance files (GOVERNANCE.md, SECURITY.md) — refs: CONTRIBUTING.md, PULL_REQUESTS.md, CLOSED_ISSUES.md  
+- Clarify pull request approval requirements and documented exceptions — refs: CONTRIBUTING.md, PULL_REQUESTS.md, CLOSED_ISSUES.md  
+- Security fixes merged without documented security review — refs: PULL_REQUESTS.md, CLOSED_ISSUES.md  
+- Consolidate or document label usage (duplicate labels and dual priority systems) — refs: LABELS.md, DISCUSSIONS.md  
+- Clarify relationship between roadmap and milestone assignment — refs: ROADMAP.md, MILESTONES.md, ISSUES.md  
+- Define who can move project cards and review-skip criteria — refs: PROJECT_BOARD.md  
+- Align stated SLAs with observed review times — refs: CONTRIBUTING.md, PROJECT_BOARD.md  
+- Fix misleading README instructions and structure references — refs: README.md  
+- Clarify differences in process for internal vs external contributors — refs: ISSUE_PATTERNS.md, CLOSED_ISSUES.md  
+- Document who has final approval for governance changes — refs: LABELS.md, ROADMAP.md, DISCUSSIONS.md
+
+---
+
+## 🔧 Next steps (pick one)
+- I can open any of the example issues in the repository as-is, or
+- I can expand any specific diagnosis with a short evidence excerpt and suggested issue body for maintainers to review.
+
+Tell me which example(s) you want opened or refined.
+
+Made changes.
